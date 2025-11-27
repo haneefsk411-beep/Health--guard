@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "Health Guard",
+    "_postman_id": "hg-sample",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/health",
+          "host": [
+            "http://localhost:8000"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ingest Vitals",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \"user_id\":\"user-1\",\\n  \"timestamp\":\"2024-06-01T12:00:00Z\",\\n  \"heart_rate\":72,\\n  \"spo2\":98.5,\\n  \"systolic\":120,\\n  \"diastolic\":80\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/v1/vitals",
+          "host": [
+            "http://localhost:8000"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "vitals"
+          ]
+        }
+      }
+    }
+  ]
+}

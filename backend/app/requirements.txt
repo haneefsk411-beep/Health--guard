@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pydantic
+pymongo
+scikit-learn
+tensorflow
+python-dotenv
+pytest

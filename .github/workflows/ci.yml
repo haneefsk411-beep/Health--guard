@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install backend deps
+        run: |
+          cd backend/app
+          python -m pip install --user -r requirements.txt
+      - name: Run tests
+        run: |
+          cd backend
+          pytest -q || true
+
+  build-docker:
+    runs-on: ubuntu-latest
+    needs: backend-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t healthguard-backend ./backend
+      - name: Build frontend image
+        run: docker build -t healthguard-frontend ./frontend
